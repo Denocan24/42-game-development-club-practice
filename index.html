@@ -1,0 +1,370 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sıçrayan Top Görselleştirici</title>
+<style>
+:root{color-scheme:light;--white:#fff;--ice:#f0f7ff;--ice-strong:#e0f2fe;--blue:#0284c7;--sky:#38bdf8;--ink:#0f172a;--slate:#475569;--line:#dbe7f2;--muted:#94a3b8}*{box-sizing:border-box}body{margin:0;background:var(--ice);color:var(--ink);font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;min-height:100vh}.app-shell{max-width:1420px;margin:0 auto;padding:38px 32px 48px}.page-header{display:flex;align-items:flex-end;justify-content:space-between;margin-bottom:28px;gap:24px}.eyebrow{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--blue);font-weight:750;margin:0 0 10px}.page-header h1{font-size:clamp(26px,3vw,38px);line-height:1.1;letter-spacing:-.04em;margin:0;font-weight:730}.subtitle{margin:11px 0 0;color:var(--slate);font-size:14px}.status-pill{display:flex;align-items:center;gap:8px;background:var(--white);border:1px solid var(--line);border-radius:999px;padding:9px 13px;color:var(--slate);font-size:12px;white-space:nowrap}.status-dot{height:8px;width:8px;border-radius:50%;background:#94a3b8}.status-dot.ready{background:var(--blue);box-shadow:0 0 0 3px #e0f2fe}.workspace{display:grid;grid-template-columns:minmax(270px,350px) minmax(0,1fr);gap:22px;align-items:stretch}.panel,.stage-card{background:var(--white);border:1px solid var(--line);border-radius:18px;box-shadow:0 8px 24px rgba(15,23,42,.035)}.input-panel{padding:24px;display:flex;flex-direction:column;gap:22px}.section-heading{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}.section-heading h2{font-size:16px;margin:0;font-weight:700;letter-spacing:-.02em}.section-heading p{font-size:12px;line-height:1.5;color:var(--slate);margin:6px 0 0}.step-badge{font-size:11px;color:var(--blue);background:var(--ice);border-radius:7px;padding:6px 8px;font-weight:700;white-space:nowrap}.field-label{display:block;color:var(--slate);font-size:12px;font-weight:650;margin-bottom:9px}.upload-zone{border:1px dashed #a9cde5;background:#f8fbff;border-radius:12px;padding:17px;display:flex;align-items:center;gap:13px;cursor:pointer;transition:.18s ease}.upload-zone:hover,.upload-zone.dragover{border-color:var(--blue);background:var(--ice)}.upload-icon{height:40px;width:40px;border-radius:10px;background:var(--ice-strong);display:grid;place-items:center;color:var(--blue);flex:none}.upload-icon svg{width:20px;height:20px}.upload-copy strong{display:block;font-size:13px}.upload-copy span{display:block;color:var(--slate);font-size:11px;margin-top:4px}.upload-zone input{display:none}.divider-label{display:flex;align-items:center;gap:10px;color:var(--muted);font-size:11px}.divider-label:before,.divider-label:after{content:"";height:1px;background:var(--line);flex:1}textarea{display:block;width:100%;min-height:174px;resize:vertical;border:1px solid var(--line);border-radius:10px;background:#fff;padding:12px 13px;color:var(--ink);font:13px/1.7 ui-monospace,SFMono-Regular,Menlo,monospace;outline:none;transition:border-color .16s,box-shadow .16s}textarea:focus{border-color:var(--sky);box-shadow:0 0 0 3px rgba(56,189,248,.15)}textarea::placeholder{color:#9aaabd}.input-meta{display:flex;justify-content:space-between;color:var(--muted);font-size:11px;margin-top:7px}.action-button,.control-button{border:0;border-radius:9px;font:inherit;font-weight:680;cursor:pointer;transition:transform .15s,background .15s,box-shadow .15s}.action-button:active,.control-button:active{transform:translateY(1px)}.sample-button{height:42px;width:100%;background:var(--ice);color:var(--blue);font-size:13px}.sample-button:hover{background:var(--ice-strong)}.speed-block{border-top:1px solid var(--line);padding-top:19px}.speed-options{display:grid;grid-template-columns:repeat(3,1fr);gap:7px}.speed-option{position:relative}.speed-option input{position:absolute;opacity:0;inset:0}.speed-option span{display:grid;place-items:center;border:1px solid var(--line);border-radius:8px;padding:9px 5px;color:var(--slate);font-size:12px;cursor:pointer}.speed-option input:checked+span{border-color:var(--blue);background:var(--ice);color:var(--blue);font-weight:700}.speed-option input:focus-visible+span{outline:3px solid rgba(56,189,248,.25)}.error-message{display:none;padding:10px 12px;border-radius:9px;background:#f0f7ff;color:#075985;font-size:12px;line-height:1.5}.error-message.visible{display:block}.stage-card{min-width:0;padding:22px;display:flex;flex-direction:column}.stage-top{display:flex;justify-content:space-between;align-items:center;gap:18px;margin-bottom:16px}.stage-title h2{font-size:15px;margin:0;font-weight:700}.stage-title p{font-size:11px;color:var(--slate);margin:5px 0 0}.telemetry{display:flex;gap:8px}.metric{background:var(--ice);border:1px solid #e5f0fa;border-radius:9px;padding:9px 12px;min-width:96px}.metric-label{font-size:9px;letter-spacing:.08em;text-transform:uppercase;color:var(--slate);font-weight:700;display:block}.metric-value{font-variant-numeric:tabular-nums;font-size:15px;letter-spacing:-.03em;font-weight:720;display:block;margin-top:3px}.canvas-wrap{position:relative;flex:1;min-height:445px;border:1px solid #e6eef7;border-radius:13px;overflow:hidden;background:#fbfdff}.canvas-wrap canvas{display:block;width:100%;height:100%;position:absolute;inset:0}.empty-state{position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:24px;pointer-events:none}.empty-inner{max-width:260px}.empty-mark{width:56px;height:56px;margin:0 auto 16px;border:1px solid #d9eafa;background:var(--ice);border-radius:16px;display:grid;place-items:center}.empty-mark svg{width:26px;height:26px;color:var(--blue)}.empty-state h3{font-size:14px;margin:0 0 7px}.empty-state p{color:var(--slate);font-size:12px;line-height:1.6;margin:0}.timeline-row{display:flex;align-items:center;gap:12px;margin:17px 2px 14px}.timeline-time{font-variant-numeric:tabular-nums;color:var(--slate);font-size:11px;white-space:nowrap;min-width:34px}.timeline-time:last-child{text-align:right}.timeline-wrap{flex:1;position:relative;height:22px;display:flex;align-items:center}.timeline-wrap input{width:100%;appearance:none;height:4px;border-radius:99px;background:var(--ice-strong);outline:none;cursor:pointer}.timeline-wrap input::-webkit-slider-thumb{appearance:none;width:14px;height:14px;border-radius:50%;background:var(--blue);border:3px solid white;box-shadow:0 0 0 1px var(--blue)}.timeline-wrap input::-moz-range-thumb{width:9px;height:9px;border-radius:50%;background:var(--blue);border:3px solid white;box-shadow:0 0 0 1px var(--blue)}.controls-row{display:flex;align-items:center;justify-content:space-between;gap:12px}.controls-group{display:flex;gap:8px}.control-button{height:39px;display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:0 14px;font-size:12px}.control-button svg{height:15px;width:15px}.play-button{background:var(--blue);color:white;box-shadow:0 3px 7px rgba(2,132,199,.17)}.play-button:hover{background:#0369a1}.secondary-button{background:white;border:1px solid var(--line);color:var(--slate)}.secondary-button:hover{background:var(--ice)}.step-readout{color:var(--slate);font-size:11px;font-variant-numeric:tabular-nums}.footer-note{display:flex;justify-content:space-between;gap:14px;margin-top:17px;padding-top:14px;border-top:1px solid var(--line);color:var(--muted);font-size:10px}.kbd{border:1px solid var(--line);border-radius:4px;padding:2px 5px;color:var(--slate);font-size:9px}
+@media(max-width:900px){.workspace{grid-template-columns:1fr}.input-panel{display:grid;grid-template-columns:1fr 1fr;gap:18px}.section-heading{grid-column:1/-1}.divider-label{display:none}.speed-block{border-top:0;padding-top:0;align-self:end}.error-message{grid-column:1/-1}.stage-card{min-height:620px}}
+@media(max-width:620px){.app-shell{padding:24px 15px 32px}.page-header{align-items:flex-start;flex-direction:column;margin-bottom:19px;gap:13px}.workspace{gap:14px}.input-panel{padding:18px;display:flex;gap:17px}.section-heading{grid-column:auto}.upload-zone{padding:13px}.stage-card{padding:15px;min-height:560px}.stage-top{align-items:flex-start;flex-direction:column}.telemetry{width:100%}.metric{flex:1;min-width:0;padding:8px}.metric-value{font-size:13px}.canvas-wrap{min-height:350px}.controls-row{align-items:flex-start;flex-direction:column}.controls-group{width:100%}.control-button{flex:1;padding:0 8px}.footer-note{flex-direction:column}.status-pill{font-size:11px}}
+</style>
+</head>
+<body>
+<main class="app-shell">
+<header class="page-header">
+<div><p class="eyebrow">FİZİK ATÖLYESİ · 2B</p><h1>Sıçrayan Top Görselleştirici</h1><p class="subtitle">Yükseklik verilerini anlık bir fizik simülasyonuna dönüştürün.</p></div>
+<div class="status-pill"><span class="status-dot" id="status_dot"></span><span id="status_text">Veri bekleniyor</span></div>
+</header>
+<div class="workspace">
+<aside class="panel input-panel">
+<div class="section-heading"><div><h2>Veri kaynağı</h2><p>Her satıra bir yükseklik değeri (metre) girin.</p></div><span class="step-badge">Δt = 0,1 sn</span></div>
+<label class="upload-zone" id="upload_zone" for="file_input"><span class="upload-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16V4m0 0L7.5 8.5M12 4l4.5 4.5"/><path d="M5 14.5v4A1.5 1.5 0 0 0 6.5 20h11a1.5 1.5 0 0 0 1.5-1.5v-4"/></svg></span><span class="upload-copy"><strong>Dosya seçin veya bırakın</strong><span id="file_name">.txt biçiminde yükseklik verisi</span></span><input id="file_input" type="file" accept=".txt,text/plain"></label>
+<div><div class="divider-label">veya veriyi yapıştırın</div><label class="field-label" for="data_input" style="margin-top:14px">Yükseklik değerleri</label><textarea id="data_input" spellcheck="false" placeholder="100.0&#10;95.1&#10;80.4&#10;..."></textarea><div class="input-meta"><span>Her satırda bir sayı</span><span id="line_count">0 değer</span></div></div>
+<div><button class="action-button sample-button" id="sample_button" type="button">Örnek Veri Yükle</button></div>
+<div class="speed-block"><span class="field-label">Oynatma hızı</span><div class="speed-options" role="radiogroup" aria-label="Oynatma hızı"><label class="speed-option"><input type="radio" name="speed" value="0.5"><span>0,5×</span></label><label class="speed-option"><input type="radio" name="speed" value="1" checked><span>1×</span></label><label class="speed-option"><input type="radio" name="speed" value="2"><span>2×</span></label></div></div>
+<div class="error-message" id="error_message" role="alert"></div>
+</aside>
+<section class="stage-card" aria-label="Simülasyon alanı">
+<div class="stage-top"><div class="stage-title"><h2>Simülasyon</h2><p>Topun düşey hareketini adım adım izleyin.</p></div><div class="telemetry"><div class="metric"><span class="metric-label">Adım</span><span class="metric-value" id="step_value">—</span></div><div class="metric"><span class="metric-label">Süre</span><span class="metric-value" id="time_value">0,0 sn</span></div><div class="metric"><span class="metric-label">Yükseklik</span><span class="metric-value" id="height_value">—</span></div></div></div>
+<div class="canvas-wrap" id="canvas_wrap"><canvas id="simulation_canvas" aria-label="Yüksekliğe göre hareket eden top simülasyonu"></canvas><div class="empty-state" id="empty_state"><div class="empty-inner"><div class="empty-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="7.5"/><path d="M7 15.5c2.3-2.2 5.3-3.4 9.9-3.6"/></svg></div><h3>Simülasyon hazır</h3><p>Bir dosya yükleyin, değerleri yapıştırın veya örnek veriyi kullanarak başlayın.</p></div></div></div>
+<div class="timeline-row"><span class="timeline-time">0,0 sn</span><div class="timeline-wrap"><input type="range" id="timeline_slider" min="0" max="0" value="0" aria-label="Zaman çizelgesi" disabled></div><span class="timeline-time" id="duration_label">0,0 sn</span></div>
+<div class="controls-row"><div class="controls-group"><button class="control-button play-button" id="play_button" type="button"><svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M6 4.5a.8.8 0 0 1 1.2-.69l8.1 5.1a1.3 1.3 0 0 1 0 2.18l-8.1 5.1A.8.8 0 0 1 6 15.5z"/></svg><span>Başlat</span></button><button class="control-button secondary-button" id="pause_button" type="button"><svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M5.5 4.5A1.5 1.5 0 0 1 7 3h.5A1.5 1.5 0 0 1 9 4.5v11A1.5 1.5 0 0 1 7.5 17H7a1.5 1.5 0 0 1-1.5-1.5zm6 0A1.5 1.5 0 0 1 13 3h.5A1.5 1.5 0 0 1 15 4.5v11a1.5 1.5 0 0 1-1.5 1.5H13a1.5 1.5 0 0 1-1.5-1.5z"/></svg><span>Duraklat</span></button><button class="control-button secondary-button" id="reset_button" type="button"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 9a6.6 6.6 0 1 1 .8 4.4"/><path d="M3.5 4.8V9h4.2"/></svg><span>Sıfırla</span></button></div><span class="step-readout" id="frame_readout">0 / 0 adım</span></div>
+<div class="footer-note"><span>Her adım 0,1 saniyeyi temsil eder.</span><span>Hassas sürükleme için <span class="kbd">←</span> <span class="kbd">→</span> tuşlarını kullanın.</span></div>
+</section>
+</div>
+</main>
+<script>
+'use strict';
+const step_seconds = 0.1;
+const height_values = [];
+const trail_length = 18;
+const canvas_element = document.getElementById('simulation_canvas');
+const canvas_context = canvas_element.getContext('2d');
+const canvas_wrap = document.getElementById('canvas_wrap');
+const data_input = document.getElementById('data_input');
+const file_input = document.getElementById('file_input');
+const upload_zone = document.getElementById('upload_zone');
+const file_name = document.getElementById('file_name');
+const line_count = document.getElementById('line_count');
+const timeline_slider = document.getElementById('timeline_slider');
+const empty_state = document.getElementById('empty_state');
+const error_message = document.getElementById('error_message');
+const sample_button = document.getElementById('sample_button');
+const play_button = document.getElementById('play_button');
+const pause_button = document.getElementById('pause_button');
+const reset_button = document.getElementById('reset_button');
+const status_dot = document.getElementById('status_dot');
+const status_text = document.getElementById('status_text');
+let current_frame_index = 0;
+let max_height_meters = 0;
+let playback_speed = 1;
+let is_playing = false;
+let last_timestamp = 0;
+let frame_accumulator = 0;
+let animation_request_id = 0;
+let hit_flash = 0;
+let previous_height = 0;
+const format_decimal = (number_value, decimal_places = 1) => number_value.toFixed(decimal_places).replace('.', ',');
+function parse_input_data(raw_text) {
+  const input_lines = raw_text.split(/\r?\n/).map((line_value) => line_value.trim()).filter((line_value) => line_value.length > 0);
+  if (input_lines.length === 0) return { values: [], error: 'Devam etmek için en az bir yükseklik değeri girin.' };
+  const parsed_values = [];
+  for (let line_index = 0; line_index < input_lines.length; line_index += 1) {
+    const normalized_line = input_lines[line_index].replace(',', '.');
+    if (!/^[+-]?(?:\d+(?:\.\d*)?|\.\d+)(?:[eE][+-]?\d+)?$/.test(normalized_line)) {
+      return { values: [], error: `${line_index + 1}. satır geçerli bir sayı değil. Her satıra tek bir yükseklik yazın.` };
+    }
+    const height_value = Number(normalized_line);
+    if (!Number.isFinite(height_value) || height_value < 0) return { values: [], error: `${line_index + 1}. satırdaki değer sıfır veya daha büyük bir sayı olmalı.` };
+    parsed_values.push(height_value);
+  }
+  return { values: parsed_values, error: '' };
+}
+function show_error(message_text) {
+  error_message.textContent = message_text;
+  error_message.classList.toggle('visible', Boolean(message_text));
+}
+function update_status(ready_state) {
+  status_dot.classList.toggle('ready', ready_state);
+  status_text.textContent = ready_state ? 'Veri yüklendi' : 'Veri bekleniyor';
+}
+function load_height_values(next_values) {
+  height_values.splice(0, height_values.length, ...next_values);
+  current_frame_index = 0;
+  is_playing = false;
+  last_timestamp = 0;
+  frame_accumulator = 0;
+  previous_height = height_values[0] || 0;
+  hit_flash = 0;
+  max_height_meters = Math.max(...height_values, 0);
+  if (max_height_meters === 0) max_height_meters = 1;
+  timeline_slider.max = String(Math.max(0, height_values.length - 1));
+  timeline_slider.value = '0';
+  timeline_slider.disabled = height_values.length < 2;
+  empty_state.hidden = height_values.length > 0;
+  line_count.textContent = `${height_values.length} değer`;
+  document.getElementById('step_value').textContent = height_values.length ? `1 / ${height_values.length}` : '—';
+  document.getElementById('time_value').textContent = '0,0 sn';
+  document.getElementById('height_value').textContent = height_values.length ? `${format_decimal(height_values[0])} m` : '—';
+  document.getElementById('duration_label').textContent = `${format_decimal(Math.max(0, height_values.length - 1) * step_seconds)} sn`;
+  document.getElementById('frame_readout').textContent = `0 / ${Math.max(0, height_values.length - 1)} adım`;
+  update_status(height_values.length > 0);
+  show_error('');
+  resize_canvas();
+  render_simulation_frame();
+}
+function handle_input_change() {
+  const parsed_data = parse_input_data(data_input.value);
+  if (parsed_data.error) {
+    if (data_input.value.trim().length > 0) show_error(parsed_data.error);
+    return;
+  }
+  load_height_values(parsed_data.values);
+}
+function get_canvas_metrics() {
+  const canvas_bounds = canvas_element.getBoundingClientRect();
+  const canvas_width = canvas_bounds.width;
+  const canvas_height = canvas_bounds.height;
+  const ruler_width = Math.max(55, Math.min(75, canvas_width * 0.14));
+  const plot_top = 30;
+  const plot_bottom = canvas_height - 42;
+  const plot_height = Math.max(1, plot_bottom - plot_top);
+  const plot_left = ruler_width + 9;
+  const plot_right = canvas_width - 28;
+  return { canvas_width, canvas_height, ruler_width, plot_top, plot_bottom, plot_height, plot_left, plot_right };
+}
+function resize_canvas() {
+  const pixel_ratio = Math.max(1, window.devicePixelRatio || 1);
+  const bounds = canvas_wrap.getBoundingClientRect();
+  if (bounds.width === 0 || bounds.height === 0) return;
+  canvas_element.width = Math.round(bounds.width * pixel_ratio);
+  canvas_element.height = Math.round(bounds.height * pixel_ratio);
+  canvas_context.setTransform(pixel_ratio, 0, 0, pixel_ratio, 0, 0);
+  render_simulation_frame();
+}
+function draw_canvas_background(metrics) {
+  const { canvas_width, canvas_height, plot_top, plot_bottom, plot_height, plot_left, plot_right } = metrics;
+  canvas_context.clearRect(0, 0, canvas_width, canvas_height);
+  const scale_ceiling = Math.max(1, Math.ceil(max_height_meters / 10) * 10);
+  const marker_count = 5;
+  canvas_context.font = '11px Inter, system-ui, sans-serif';
+  canvas_context.textAlign = 'right';
+  canvas_context.textBaseline = 'middle';
+  for (let marker_index = 0; marker_index <= marker_count; marker_index += 1) {
+    const marker_ratio = marker_index / marker_count;
+    const marker_y = plot_bottom - marker_ratio * plot_height;
+    const marker_value = scale_ceiling * marker_ratio;
+    canvas_context.strokeStyle = marker_index === 0 ? '#b5cee2' : '#eaf1f8';
+    canvas_context.lineWidth = marker_index === 0 ? 1.5 : 1;
+    canvas_context.setLineDash(marker_index === 0 ? [] : [3, 5]);
+    canvas_context.beginPath();
+    canvas_context.moveTo(plot_left, marker_y);
+    canvas_context.lineTo(plot_right, marker_y);
+    canvas_context.stroke();
+    canvas_context.fillStyle = '#64748b';
+    canvas_context.fillText(`${format_decimal(marker_value, marker_value % 1 ? 1 : 0)} m`, plot_left - 12, marker_y);
+  }
+  canvas_context.setLineDash([]);
+  canvas_context.fillStyle = '#64748b';
+  canvas_context.font = '10px Inter, system-ui, sans-serif';
+  canvas_context.textAlign = 'left';
+  canvas_context.fillText('YÜKSEKLİK', 15, 16);
+}
+function draw_ball(metrics, height_value, frame_index) {
+  const { plot_top, plot_bottom, plot_height, plot_left, plot_right } = metrics;
+  const x_position = plot_left + (plot_right - plot_left) * 0.55;
+  const clamped_ratio = Math.min(1, Math.max(0, height_value / Math.max(max_height_meters, 1)));
+  const y_position = plot_bottom - clamped_ratio * plot_height;
+  const ball_radius = Math.max(13, Math.min(22, metrics.canvas_width * 0.025));
+  const trail_start = Math.max(0, frame_index - trail_length);
+  for (let trail_index = trail_start; trail_index < frame_index; trail_index += 1) {
+    const trail_height = height_values[trail_index];
+    const trail_ratio = Math.min(1, Math.max(0, trail_height / Math.max(max_height_meters, 1)));
+    const trail_y = plot_bottom - trail_ratio * plot_height;
+    const trail_distance = frame_index - trail_index;
+    const dot_alpha = Math.max(0.035, 0.15 * (1 - trail_distance / (trail_length + 1)));
+    const dot_radius = Math.max(1.5, ball_radius * 0.1 * (1 - trail_distance / (trail_length + 1)));
+    canvas_context.fillStyle = `rgba(2, 132, 199, ${dot_alpha})`;
+    canvas_context.beginPath();
+    canvas_context.arc(x_position, trail_y, dot_radius, 0, Math.PI * 2);
+    canvas_context.fill();
+  }
+  const impact_scale = Math.min(1, hit_flash);
+  const squash_amount = impact_scale * 0.23;
+  const stretch_amount = impact_scale * 0.11;
+  const horizontal_scale = 1 + squash_amount - stretch_amount;
+  const vertical_scale = 1 - squash_amount + stretch_amount;
+  canvas_context.save();
+  canvas_context.translate(x_position, y_position);
+  canvas_context.scale(horizontal_scale, vertical_scale);
+  const ball_gradient = canvas_context.createRadialGradient(-ball_radius * 0.35, -ball_radius * 0.42, ball_radius * 0.08, 0, 0, ball_radius * 1.15);
+  ball_gradient.addColorStop(0, '#7dd3fc');
+  ball_gradient.addColorStop(0.56, '#38bdf8');
+  ball_gradient.addColorStop(1, '#0284c7');
+  canvas_context.shadowColor = 'rgba(2, 132, 199, .20)';
+  canvas_context.shadowBlur = 12;
+  canvas_context.shadowOffsetY = 4;
+  canvas_context.fillStyle = ball_gradient;
+  canvas_context.beginPath();
+  canvas_context.arc(0, 0, ball_radius, 0, Math.PI * 2);
+  canvas_context.fill();
+  canvas_context.shadowColor = 'transparent';
+  canvas_context.fillStyle = 'rgba(255,255,255,.42)';
+  canvas_context.beginPath();
+  canvas_context.ellipse(-ball_radius * 0.33, -ball_radius * 0.4, ball_radius * 0.22, ball_radius * 0.12, -0.55, 0, Math.PI * 2);
+  canvas_context.fill();
+  canvas_context.restore();
+  if (height_value < 0.01) {
+    canvas_context.strokeStyle = `rgba(56, 189, 248, ${0.12 + impact_scale * 0.2})`;
+    canvas_context.lineWidth = 1.5;
+    canvas_context.beginPath();
+    canvas_context.ellipse(x_position, plot_bottom + 1, ball_radius * (1.4 + impact_scale * 0.3), 3 + impact_scale * 3, 0, 0, Math.PI * 2);
+    canvas_context.stroke();
+  }
+}
+function render_simulation_frame() {
+  if (!canvas_element.width || !canvas_element.height) return;
+  const metrics = get_canvas_metrics();
+  canvas_context.save();
+  draw_canvas_background(metrics);
+  if (height_values.length > 0) draw_ball(metrics, height_values[current_frame_index] || 0, current_frame_index);
+  canvas_context.restore();
+}
+function update_telemetry() {
+  if (height_values.length === 0) return;
+  const current_height = height_values[current_frame_index];
+  document.getElementById('step_value').textContent = `${current_frame_index + 1} / ${height_values.length}`;
+  document.getElementById('time_value').textContent = `${format_decimal(current_frame_index * step_seconds)} sn`;
+  document.getElementById('height_value').textContent = `${format_decimal(current_height)} m`;
+  document.getElementById('frame_readout').textContent = `${current_frame_index} / ${height_values.length - 1} adım`;
+  timeline_slider.value = String(current_frame_index);
+}
+function set_frame(next_frame_index) {
+  const bounded_index = Math.max(0, Math.min(height_values.length - 1, Math.round(next_frame_index)));
+  const next_height = height_values[bounded_index] || 0;
+  if (previous_height > 0.15 && next_height <= 0.01) hit_flash = 1;
+  previous_height = next_height;
+  current_frame_index = bounded_index;
+  update_telemetry();
+  render_simulation_frame();
+}
+function animate_simulation(timestamp) {
+  if (!is_playing) return;
+  if (last_timestamp === 0) last_timestamp = timestamp;
+  const elapsed_milliseconds = Math.min(250, timestamp - last_timestamp);
+  last_timestamp = timestamp;
+  frame_accumulator += elapsed_milliseconds * playback_speed;
+  const frame_duration = step_seconds * 1000;
+  while (frame_accumulator >= frame_duration && current_frame_index < height_values.length - 1) {
+    frame_accumulator -= frame_duration;
+    set_frame(current_frame_index + 1);
+  }
+  hit_flash = Math.max(0, hit_flash - elapsed_milliseconds / 360);
+  render_simulation_frame();
+  if (current_frame_index >= height_values.length - 1) {
+    is_playing = false;
+    last_timestamp = 0;
+    return;
+  }
+  animation_request_id = window.requestAnimationFrame(animate_simulation);
+}
+function start_playback() {
+  if (height_values.length < 2) {
+    show_error('Oynatmak için en az iki yükseklik değeri yükleyin.');
+    return;
+  }
+  show_error('');
+  if (current_frame_index >= height_values.length - 1) set_frame(0);
+  if (is_playing) return;
+  is_playing = true;
+  last_timestamp = 0;
+  animation_request_id = window.requestAnimationFrame(animate_simulation);
+}
+function pause_playback() {
+  is_playing = false;
+  last_timestamp = 0;
+  window.cancelAnimationFrame(animation_request_id);
+}
+function reset_playback() {
+  pause_playback();
+  hit_flash = 0;
+  previous_height = height_values[0] || 0;
+  if (height_values.length > 0) set_frame(0);
+  else render_simulation_frame();
+}
+function load_sample_data() {
+  const sample_values = [];
+  const initial_height = 100;
+  let bounce_height = initial_height;
+  const gravity_value = 9.81;
+  let elapsed_time = 0;
+  let vertical_speed = 0;
+  let is_falling = true;
+  for (let sample_index = 0; sample_index < 250; sample_index += 1) {
+    if (is_falling) {
+      vertical_speed -= gravity_value * step_seconds;
+      elapsed_time += step_seconds;
+      bounce_height += vertical_speed * step_seconds;
+      if (bounce_height <= 0) {
+        bounce_height = 0;
+        vertical_speed = Math.abs(vertical_speed) * 0.72;
+        is_falling = false;
+      }
+    } else {
+      vertical_speed -= gravity_value * step_seconds;
+      bounce_height += vertical_speed * step_seconds;
+      if (bounce_height <= 0) {
+        bounce_height = 0;
+        vertical_speed = Math.abs(vertical_speed) * 0.72;
+        if (vertical_speed < 1.8) {
+          sample_values.push(0);
+          break;
+        }
+      }
+    }
+    sample_values.push(Math.max(0, bounce_height));
+    if (bounce_height <= 0.01 && vertical_speed < 1.8) break;
+  }
+  data_input.value = sample_values.map((height_value) => height_value.toFixed(1)).join('\n');
+  file_name.textContent = 'Örnek veri yüklendi';
+  load_height_values(sample_values);
+}
+file_input.addEventListener('change', async (event) => {
+  const selected_file = event.target.files && event.target.files[0];
+  if (!selected_file) return;
+  file_name.textContent = selected_file.name;
+  data_input.value = await selected_file.text();
+  handle_input_change();
+});
+data_input.addEventListener('input', () => {
+  line_count.textContent = `${data_input.value.split(/\r?\n/).filter((line_value) => line_value.trim().length > 0).length} değer`;
+  handle_input_change();
+});
+upload_zone.addEventListener('dragover', (event) => { event.preventDefault(); upload_zone.classList.add('dragover'); });
+upload_zone.addEventListener('dragleave', () => upload_zone.classList.remove('dragover'));
+upload_zone.addEventListener('drop', async (event) => {
+  event.preventDefault();
+  upload_zone.classList.remove('dragover');
+  const dropped_file = event.dataTransfer.files && event.dataTransfer.files[0];
+  if (!dropped_file) return;
+  file_name.textContent = dropped_file.name;
+  data_input.value = await dropped_file.text();
+  handle_input_change();
+});
+sample_button.addEventListener('click', load_sample_data);
+play_button.addEventListener('click', start_playback);
+pause_button.addEventListener('click', pause_playback);
+reset_button.addEventListener('click', reset_playback);
+timeline_slider.addEventListener('input', (event) => { pause_playback(); set_frame(Number(event.target.value)); });
+document.querySelectorAll('input[name="speed"]').forEach((speed_option) => speed_option.addEventListener('change', (event) => { playback_speed = Number(event.target.value); }));
+window.addEventListener('resize', resize_canvas);
+window.addEventListener('keydown', (event) => {
+  if (event.target instanceof HTMLTextAreaElement || event.target instanceof HTMLInputElement) return;
+  if (event.key === 'ArrowRight') set_frame(current_frame_index + 1);
+  if (event.key === 'ArrowLeft') set_frame(current_frame_index - 1);
+});
+resize_canvas();
+</script>
+</body>
+</html>

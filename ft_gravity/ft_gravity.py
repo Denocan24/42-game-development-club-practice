@@ -7,11 +7,17 @@ dt = 0.1
 initial_height = 100.0
 height = initial_height
 
-print(velocity)
+restitution = 0.7
 
-while height > 0:
+max_time = 20
+
+for i in range(int(max_time // dt)):
     velocity = velocity - (gravity * dt)
+    old_height = height
     height = height + (velocity * dt)
-    if height < 0:
+    if height <= 0:
+        ratio = height / (height - old_height)
         height = 0.0
-    print(f"velocity: {velocity:.2f}, height: {height:.2f}")
+        velocity = -velocity * restitution
+        height = height + (velocity * dt * ratio)
+    print(f"{height:.2f}")
