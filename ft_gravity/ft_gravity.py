@@ -18,5 +18,11 @@ def ft_gravity(
             rising_ratio = height / (height - old_height)
             height = 0.0
             velocity = -velocity * restitution
+
+            max_height = (velocity ** 2) / (gravity * 2)
+            if max_height < stop_threshold: 
+                print(f"{height:.2f}")
+                break
+
             height = height + (velocity * dt * rising_ratio)
         print(f"{height:.2f}")
