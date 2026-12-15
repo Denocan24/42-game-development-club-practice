@@ -8,6 +8,7 @@ def ft_gravity(
         stop_threshold = 0.1
     ):
     velocity = 0.0
+    heights = []
     height = initial_height
 
     for _ in range(int(MAX_TIME // dt)):
@@ -21,8 +22,10 @@ def ft_gravity(
 
             max_height = (velocity ** 2) / (gravity * 2)
             if max_height < stop_threshold: 
-                print(f"{height:.2f}")
+                heights.append(height)
                 break
 
             height = height + (velocity * dt * rising_ratio)
-        print(f"{height:.2f}")
+        heights.append(height)
+        
+    return heights
