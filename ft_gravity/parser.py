@@ -13,4 +13,14 @@ def build_parser() -> ArgumentParser:
     
     parser.add_argument("stop_threshold", type=float, default=0.1, nargs="?")
 
+    args = parser.parse_args()
+    if(any([
+        args.initial_height <= 0.0,
+        args.gravity <= 0.0,
+        args.restitution <= 0.0,
+        args.dt <= 0.0,
+        args.stop_threshold <= 0.0
+    ])):
+        raise Exception("Parse Value Error!")
+
     return parser
