@@ -10,7 +10,7 @@ def ft_gravity(
     velocity = 0.0
     height = initial_height
 
-    for i in range(int(MAX_TIME // dt)):
+    for _ in range(int(MAX_TIME // dt)):
         velocity = velocity - (gravity * dt)
         old_height = height
         height = height + (velocity * dt)
